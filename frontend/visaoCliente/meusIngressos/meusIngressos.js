@@ -117,7 +117,7 @@ async function carregarMeusIngressos() {
                         está esperando por você.
                     </p>
 
-                    <a href="#eventos" class="btn-explorar-ingressos">
+                    <a href="/login/visaocliente#eventos" class="btn-explorar-ingressos">
                         EXPLORAR EVENTOS ↗
                     </a>
                 </div>

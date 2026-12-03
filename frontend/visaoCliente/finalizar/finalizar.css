@@ -1,242 +1,871 @@
-/* Reset básico */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* IDENTIDADE VISUAL */
+
+:root {
+    color-scheme: dark;
+
+    --fundo: #101010;
+    --painel: #191919;
+    --campo: #202020;
+    --borda: #303030;
+    --texto: #f5f5f5;
+    --cinza: #ababab;
+    --roxo: #b49af8;
+    --perigo: #ff5368;
+    --espacamento: clamp(20px, 7vw, 110px);
+}
+
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background: white;
-  color: #333;
-  /* Remove text-align: center; do body se quiser centralizar apenas o conteúdo principal */
-  /* Deixei, pois centraliza o h1 "Confirmar compra" */
-  text-align: center;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background:
+        radial-gradient(
+            ellipse at 100% 0%,
+            #292036,
+            transparent 40%
+        ),
+        var(--fundo);
+
+    color: var(--texto);
+
+    font-family: 'DM Sans', Arial, sans-serif;
+    line-height: 1.6;
 }
 
-/* Cabeçalho */
-header {
-  padding: 0rem 0rem 0rem 0rem;
-  background-color: aquamarine;
-  margin-bottom: 20px;
-  /* Adicionado para separar o header do conteúdo */
+[hidden] {
+    display: none !important;
 }
 
-header h1 {
-  margin-bottom: 0rem;
-  font-size: 1.8rem;
-  color: #1a5d3c;
-}
-
-.topo {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: Arial, sans-serif;
-  font-size: 16px;
-  padding: 0.1rem 1.5rem 1.5rem 0.1rem;
-}
-
-.topo h3 {
-  margin: 0;
-}
-
-/* Menu principal */
-.nav {
-  background: linear-gradient(90deg, aquamarine, green);
-  padding: 0.5rem 0;
-}
-
-.nav__menu {
-  list-style: none;
-  display: flex;
-  justify-content: center;
-  gap: 2rem;
-}
-
-.nav__menu-item {
-  position: relative;
-}
-
-.nav__menu-item a {
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
-  padding: 0.5rem 1rem;
-  display: block;
-}
-
-/* Submenu */
-.nav__submenu {
-  list-style: none;
-  position: absolute;
-  top: 100%;
-  left: 0;
-  background: white;
-  border: 1px solid #ccc;
-  display: none;
-  min-width: 180px;
-  text-align: left;
-}
-
-.nav__submenu-item a {
-  color: #1a5d3c;
-  padding: 0.5rem 1rem;
-  display: block;
-}
-
-.nav__submenu-item a:hover {
-  background: aquamarine;
-}
-
-/* Hover para mostrar submenu */
-.nav__menu-item:hover .nav__submenu {
-  display: block;
-}
-
-/* ======= Tabela (Centralização) ======= */
-#lista-finalizar {
-  background-color: #ffffff;
-  border-radius: 8px;
-  box-shadow: 0 2px 6px rgba(13, 148, 136, 0.1);
-  width: 90%;
-  max-width: 800px;
-  border-collapse: collapse;
-  margin-bottom: 20px;
-  margin-left: auto;
-  /* NOVO */
-  margin-right: auto;
-  /* NOVO */
-}
-
-#lista-finalizar thead {
-  background-color: #0d9488;
-  color: white;
-}
-
-#lista-finalizar th {
-  padding: 15px 12px;
-  text-align: left;
-  font-weight: 600;
-  border-bottom: 2px solid #0d9488;
-}
-
-#lista-finalizar td {
-  padding: 12px;
-  border-bottom: 1px solid #e0f2f1;
-}
-
-#lista-finalizar tbody tr:hover {
-  background-color: #f0fdfa;
-}
-
-/* Alinhamento das colunas de valores à direita */
-/* Seleciona o cabeçalho das colunas "Código", "Preço" e "Subtotal" (1ª, 3ª e 5ª) */
-#lista-finalizar th:nth-child(1),
-#lista-finalizar th:nth-child(3),
-#lista-finalizar th:nth-child(5) {
-  text-align: right;
-}
-
-/* Seleciona as células de dados das colunas "Código", "Preço" e "Subtotal" */
-#lista-finalizar td:nth-child(1),
-#lista-finalizar td:nth-child(3),
-#lista-finalizar td:nth-child(5) {
-  text-align: right;
-}
-
-/* ======= Total (Centralização) ======= */
-#total-final {
-  font-size: 1.4rem;
-  font-weight: bold;
-  color: #0d9488;
-  margin-top: 20px;
-  text-align: right;
-  width: 90%;
-  max-width: 800px;
-  margin-left: auto;
-  /* NOVO */
-  margin-right: auto;
-  /* NOVO */
-}
-
-/* ======= Botões e Container de Botões (Centralização) ======= */
-.container-botoes {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 90%;
-  max-width: 800px;
-  margin-top: 25px;
-  margin-left: auto;
-  /* NOVO */
-  margin-right: auto;
-  /* NOVO */
+a {
+    color: inherit;
+    text-decoration: none;
 }
 
 button {
-  background-color: #0d9488;
-  color: #fff;
-  border: none;
-  padding: 14px 28px;
-  border-radius: 6px;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.3s;
-  margin-top: 0;
+    font-family: inherit;
+    cursor: pointer;
+    transition: .25s ease;
 }
 
-button:hover {
-  background-color: #0f766e;
+::selection {
+    background: var(--roxo);
+    color: var(--fundo);
 }
 
-/* ======= Responsividade ======= */
-@media (max-width: 600px) {
-  body {
-    padding: 20px 10px;
-  }
+/* SCROLLBAR */
 
-  #lista-finalizar {
-    width: 95%;
-    font-size: 0.9rem;
-  }
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
 
-  #lista-finalizar th,
-  #lista-finalizar td {
-    padding: 8px 6px;
-  }
+::-webkit-scrollbar-track {
+    background: var(--fundo);
+}
 
-  h1 {
-    font-size: 1.4rem;
-  }
+::-webkit-scrollbar-thumb {
+    background: #393939;
+    border-radius: 20px;
+}
 
-  #total-final {
-    font-size: 1.2rem;
-  }
+/* CABECALHO */
 
-  /* Ajuste responsivo dos botões */
-  .container-botoes {
-    width: 95%;
-    flex-direction: column;
-    gap: 10px;
-  }
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
 
-  .container-botoes button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    min-height: 85px;
+    padding: 18px var(--espacamento);
+
+    background: #101010e8;
+
+    border-bottom: 1px solid #ffffff15;
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+}
+
+/* LOGO */
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 27px;
+    font-weight: 700;
+
+    letter-spacing: -1.8px;
+    white-space: nowrap;
+}
+
+.logo span,
+.logoRodape span,
+.tituloPagina h1 span,
+.resumoCompra h2 span {
+    color: var(--roxo);
+}
+
+/* VOLTAR - ESQUERDA */
+
+.voltar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 42px;
+    padding: 10px 20px;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff12,
+        #ffffff04
+    );
+
+    border: 1px solid #ffffff25;
+    border-radius: 100px;
+
+    color: var(--texto);
+
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    backdrop-filter: blur(15px);
+
+    box-shadow: inset 0 1px 0 #ffffff12;
+
+    transition: .25s ease;
+}
+
+.voltar:hover {
+    background: #b49af815;
+
+    border-color: #b49af880;
+    color: var(--roxo);
+
+    transform: translateX(-3px);
+}
+
+/* CONTEUDO PRINCIPAL */
+
+.container {
+    flex: 1;
+
     width: 100%;
-    padding: 12px;
-  }
+    max-width: 1600px;
 
-  /* Alinhamento da tabela em telas pequenas (mantido) */
-  #lista-finalizar th:nth-child(1),
-  #lista-finalizar th:nth-child(3),
-  #lista-finalizar th:nth-child(5) {
-    text-align: right;
-  }
+    margin: 0 auto;
+    padding: 40px var(--espacamento) 80px;
+}
 
-  #lista-finalizar td:nth-child(1),
-  #lista-finalizar td:nth-child(3),
-  #lista-finalizar td:nth-child(5) {
+/* ETAPAS DA COMPRA */
+
+.etapasCompra {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+
+    padding: 25px;
+
+    margin-bottom: 50px;
+
+    background: #ffffff03;
+
+    border: 1px solid #ffffff12;
+    border-radius: 17px;
+}
+
+.etapa {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    color: #858585;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.etapa span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 35px;
+    height: 35px;
+
+    background: #ffffff05;
+
+    border: 1px solid #ffffff15;
+    border-radius: 50%;
+
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.etapa.concluida {
+    color: var(--roxo);
+}
+
+.etapa.concluida span {
+    background: #b49af815;
+
+    border-color: #b49af850;
+    color: var(--roxo);
+}
+
+.etapa.ativa {
+    color: var(--texto);
+}
+
+.etapa.ativa span {
+    background: var(--roxo);
+
+    border-color: var(--roxo);
+    color: var(--fundo);
+
+    box-shadow: 0 0 25px #b49af830;
+}
+
+.linhaEtapa {
+    width: clamp(20px, 7vw, 100px);
+    height: 1px;
+
+    background: #ffffff20;
+}
+
+.linhaEtapa.concluida {
+    background: #b49af880;
+}
+
+/* TITULO */
+
+.tituloPagina {
+    margin-bottom: 35px;
+}
+
+.etiqueta {
+    margin-bottom: 12px;
+
+    color: var(--roxo);
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 2.5px;
+}
+
+.tituloPagina h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(36px, 5.5vw, 65px);
+    font-weight: 700;
+
+    letter-spacing: -.06em;
+    line-height: 1.1;
+}
+
+.tituloPagina > p:not(.etiqueta) {
+    margin-top: 15px;
+
+    color: var(--cinza);
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* LAYOUT */
+
+.layoutCompra {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(300px, 370px);
+
+    align-items: start;
+
+    gap: 25px;
+}
+
+/* PAINEIS */
+
+.painelIngressos,
+.resumoCompra {
+    min-width: 0;
+
+    padding: 28px;
+
+    background: var(--painel);
+
+    border: 1px solid #ffffff15;
+    border-radius: 23px;
+
+    box-shadow:
+        0 15px 40px #0002,
+        inset 0 1px 0 #ffffff06;
+
+    animation: aparecer .4s ease;
+}
+
+.cabecalhoPainel {
+    padding-bottom: 22px;
+    margin-bottom: 24px;
+
+    border-bottom: 1px solid var(--borda);
+}
+
+.cabecalhoPainel h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 26px;
+    font-weight: 600;
+
+    letter-spacing: -1px;
+}
+
+/* TABELA */
+
+.tabelaContainer {
+    width: 100%;
+
+    overflow-x: auto;
+
+    border: 1px solid #ffffff12;
+    border-radius: 13px;
+}
+
+#lista-finalizar {
+    width: 100%;
+    min-width: 540px;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+    text-align: left;
+}
+
+#lista-finalizar thead {
+    background: #242128;
+}
+
+#lista-finalizar th {
+    padding: 17px 14px;
+
+    color: #c5b6e5;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+#lista-finalizar td {
+    padding: 23px 14px;
+
+    background: #ffffff02;
+
+    border-bottom: 1px solid #ffffff10;
+
+    color: var(--cinza);
+
+    font-size: 13px;
+
+    transition: background .25s;
+}
+
+#lista-finalizar tbody tr:last-child td {
+    border-bottom: none;
+}
+
+#lista-finalizar tbody tr:hover td {
+    background: #b49af808;
+}
+
+/* NOME DO EVENTO */
+
+#lista-finalizar td:first-child {
+    color: var(--texto);
+
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* MODALIDADE */
+
+#lista-finalizar td:nth-child(2) {
+    color: #c5b6e5;
+
+    font-weight: 600;
+}
+
+/* VALORES */
+
+#lista-finalizar th:nth-child(3),
+#lista-finalizar td:nth-child(3),
+#lista-finalizar th:nth-child(5),
+#lista-finalizar td:nth-child(5) {
     text-align: right;
-  }
+    white-space: nowrap;
+}
+
+#lista-finalizar th:nth-child(4),
+#lista-finalizar td:nth-child(4) {
+    text-align: center;
+}
+
+#lista-finalizar td:last-child {
+    color: var(--roxo);
+
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+}
+
+/* CARRINHO VAZIO */
+
+#lista-finalizar td[colspan] {
+    padding: 50px 20px;
+
+    color: var(--cinza);
+
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+
+    text-align: center;
+}
+
+/* AVISO */
+
+.aviso {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 17px;
+    margin-top: 24px;
+
+    background: #b49af809;
+
+    border: 1px solid #b49af820;
+    border-radius: 12px;
+
+    color: var(--cinza);
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.aviso svg {
+    flex-shrink: 0;
+    color: var(--roxo);
+}
+
+/* RESUMO DA COMPRA */
+
+.resumoCompra {
+    position: sticky;
+    top: 110px;
+
+    background: linear-gradient(
+        145deg,
+        #211c28,
+        #191919 55%
+    );
+
+    border-color: #ffffff20;
+}
+
+.resumoCompra > h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 34px;
+    font-weight: 600;
+
+    letter-spacing: -1.5px;
+}
+
+.descricaoResumo {
+    margin-top: 10px;
+
+    color: var(--cinza);
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* TOTAL */
+
+.totalCompra {
+    padding: 26px 0;
+
+    margin-top: 25px;
+
+    border-top: 1px solid #ffffff20;
+    border-bottom: 1px solid #ffffff20;
+}
+
+#total-final {
+    color: var(--roxo);
+
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(24px, 2.6vw, 32px);
+    font-weight: 700;
+
+    letter-spacing: -1px;
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+}
+
+/* BOTOES */
+
+.container-botoes {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    margin-top: 28px;
+}
+
+/* CONFIRMAR */
+
+#btn-finalizar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 53px;
+
+    padding: 15px 20px;
+
+    background: var(--texto);
+
+    border: 1px solid transparent;
+    border-radius: 100px;
+
+    color: var(--fundo);
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: .7px;
+}
+
+#btn-finalizar:hover:not(:disabled) {
+    background: var(--roxo);
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 10px 30px #b49af825;
+}
+
+#btn-finalizar:active:not(:disabled) {
+    transform: scale(.98);
+}
+
+#btn-finalizar:disabled {
+    background: #ffffff12;
+
+    border-color: #ffffff15;
+    color: #999;
+
+    cursor: not-allowed;
+}
+
+/* REVISAR CARRINHO - GLASS */
+
+.btnRevisar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 45px;
+
+    padding: 12px 18px;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff12,
+        #ffffff04
+    );
+
+    border: 1px solid #ffffff25;
+    border-radius: 100px;
+
+    color: var(--texto);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    backdrop-filter: blur(12px);
+
+    transition: .25s ease;
+}
+
+.btnRevisar:hover {
+    background: #b49af815;
+
+    border-color: #b49af880;
+    color: var(--roxo);
+}
+
+/* MENSAGENS */
+
+#mensagem-finalizar {
+    padding: 14px;
+
+    margin-top: 20px;
+
+    background: #ff53680b;
+
+    border: 1px solid #ff536840;
+    border-left: 3px solid var(--perigo);
+    border-radius: 10px;
+
+    color: #ffadb8;
+
+    font-size: 12px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+#mensagem-finalizar:empty {
+    display: none;
+}
+
+/* AVISO DO RESUMO */
+
+.avisoResumo {
+    padding-top: 20px;
+    margin-top: 22px;
+
+    border-top: 1px solid #ffffff12;
+
+    color: #999;
+
+    font-size: 11px;
+    line-height: 1.8;
+
+    text-align: center;
+}
+
+/* RODAPE */
+
+footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+    gap: 20px;
+
+    padding: 30px var(--espacamento);
+
+    border-top: 1px solid #ffffff12;
+}
+
+.logoRodape {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+
+    letter-spacing: -1.2px;
+}
+
+footer p {
+    color: var(--cinza);
+
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 2px;
+}
+
+footer small {
+    color: #999;
+    font-size: 11px;
+}
+
+/* ANIMACAO */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ACESSIBILIDADE */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--roxo);
+    outline-offset: 4px;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+
+    .layoutCompra {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(280px, 320px);
+
+        gap: 20px;
+    }
+
+    .painelIngressos,
+    .resumoCompra {
+        padding: 22px;
+    }
+
+    #lista-finalizar th,
+    #lista-finalizar td {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}
+
+/* TELAS MENORES */
+
+@media (max-width: 900px) {
+
+    .layoutCompra {
+        grid-template-columns: 1fr;
+    }
+
+    .resumoCompra {
+        position: static;
+    }
+
+    .container {
+        padding-top: 28px;
+        padding-bottom: 45px;
+    }
+
+    .etapasCompra {
+        margin-bottom: 35px;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* CELULAR */
+
+@media (max-width: 500px) {
+
+    .logo {
+        font-size: 22px;
+        letter-spacing: -1.2px;
+    }
+
+    .voltar {
+        min-height: 37px;
+
+        padding: 9px 12px;
+
+        font-size: 10px;
+    }
+
+    .topbar {
+        min-height: 70px;
+        gap: 10px;
+    }
+
+    .etapasCompra {
+        padding: 18px 10px;
+
+        gap: 8px;
+    }
+
+    .etapa {
+        flex-direction: column;
+
+        gap: 7px;
+
+        font-size: 9px;
+    }
+
+    .etapa span {
+        width: 30px;
+        height: 30px;
+
+        font-size: 10px;
+    }
+
+    .linhaEtapa {
+        width: 18px;
+        margin-bottom: 20px;
+    }
+
+    .tituloPagina h1 {
+        font-size: 39px;
+    }
+
+    .painelIngressos,
+    .resumoCompra {
+        padding: 19px;
+
+        border-radius: 19px;
+    }
+
+    .cabecalhoPainel h2 {
+        font-size: 23px;
+    }
+
+    .resumoCompra > h2 {
+        font-size: 29px;
+    }
+
+    #total-final {
+        font-size: 27px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
 }

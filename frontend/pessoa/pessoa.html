@@ -5,146 +5,588 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CRUD - Pessoa</title>
+    <title>Pessoas | After Hours</title>
     <link rel="stylesheet" href="./pessoa.css">
     <script src="./pessoa.js" defer></script>
 </head>
 
 <body>
+
     <header>
-        <h1>CRUD Pessoa</h1>
+        <div class="cabecalhoTopo">
+
+            <a href="/menu" class="btnVoltar">
+                ← Voltar ao menu
+            </a>
+
+            <div class="logo">
+                AFTER<span>HOURS.</span>
+            </div>
+
+            <nav class="abasCrud">
+
+                <button type="button"
+                    id="abaCadastro"
+                    class="abaCrud ativa"
+                    onclick="trocarAbaPessoa('cadastro')">
+                    Cadastro de pessoas
+                </button>
+
+                <button type="button"
+                    id="abaConsulta"
+                    class="abaCrud"
+                    onclick="trocarAbaPessoa('consulta')">
+                    Pessoas cadastradas
+                </button>
+
+            </nav>
+
+        </div>
     </header>
 
     <main>
-        <section class="form-section">
-            <h2>Cadastro de Pessoa</h2>
+
+        <div class="tituloPagina">
+
+            <span class="etiqueta">
+                ADMINISTRAÇÃO / PESSOAS
+            </span>
+
+            <h1 id="tituloPagina">
+                Gerenciar pessoas.
+            </h1>
+
+            <p id="descricaoPagina">
+                Gerencie os clientes e funcionários do After Hours.
+            </p>
+
+        </div>
+
+        <section class="form-section" id="painelCadastro">
+
+            <h2>Dados da pessoa</h2>
 
             <form id="pessoaForm">
+
                 <div class="search-container">
-                    <label for="searchId">Buscar por CPF:</label>
+
+                    <label for="searchId">
+                        CPF
+                    </label>
 
                     <div class="search-input-group">
-                        <input
-                            type="text"
-                            id="searchId"
-                            placeholder="Digite o CPF para buscar"
-                            maxlength="14"
-                            inputmode="numeric"
-                        >
 
-                        <button type="button" id="btnBuscar">🔍 Buscar</button>
-                        <button type="button" id="btnIncluir" class="btn-primary">Cadastrar</button>
-                        <button type="button" id="btnAlterar" class="btn-secondary" style="display: none;">Alterar</button>
-                        <button type="button" id="btnExcluir" class="btn-danger" style="display: none;">Excluir</button>
-                        <button type="button" id="btnSalvar" class="btn-save" style="display: none;">Salvar</button>
-                        <button type="button" id="btnCancelar" class="btn-cancel" style="display: none;">Cancelar</button>
+                        <input type="text"
+                            id="searchId"
+                            placeholder="Digite o CPF"
+                            maxlength="14"
+                            inputmode="numeric">
+
+                        <button type="button" id="btnBuscar">
+                            Buscar
+                        </button>
+
+                        <button type="button"
+                            id="btnIncluir"
+                            class="btn-primary">
+                            Cadastrar
+                        </button>
+
+                        <button type="button"
+                            id="btnAlterar"
+                            class="btn-secondary"
+                            style="display:none;">
+                            Alterar
+                        </button>
+
+                        <button type="button"
+                            id="btnExcluir"
+                            class="btn-danger"
+                            style="display:none;">
+                            Excluir
+                        </button>
+
+                        <button type="button"
+                            id="btnSalvar"
+                            class="btn-save"
+                            style="display:none;">
+                            Salvar
+                        </button>
+
+                        <button type="button"
+                            id="btnCancelar"
+                            class="btn-cancel"
+                            style="display:none;">
+                            Cancelar
+                        </button>
+
                     </div>
+
                 </div>
 
                 <fieldset id="formFields" disabled>
-                    <legend>Dados da Pessoa</legend>
+
+                    <legend>Informações pessoais</legend>
 
                     <div class="form-group">
-                        <label for="nome_pessoa">Nome:</label>
-                        <input type="text" id="nome_pessoa" name="nome_pessoa" required>
+
+                        <label for="nome_pessoa">Nome completo</label>
+
+                        <input type="text"
+                            id="nome_pessoa"
+                            name="nome_pessoa"
+                            placeholder="Nome completo"
+                            required>
+
                     </div>
 
                     <div class="form-group">
-                        <label for="data_nascimento">Data de Nascimento:</label>
-                        <input type="date" id="data_nascimento" name="data_nascimento">
+
+                        <label for="data_nascimento">
+                            Data de nascimento
+                        </label>
+
+                        <input type="date"
+                            id="data_nascimento"
+                            name="data_nascimento">
+
                     </div>
 
                     <div class="form-group">
-                        <label for="genero_pessoa">Gênero:</label>
-                        <select id="genero_pessoa" name="genero_pessoa" required>
+
+                        <label for="genero_pessoa">Gênero</label>
+
+                        <select id="genero_pessoa"
+                            name="genero_pessoa"
+                            required>
+
                             <option value="">Selecione</option>
                             <option value="feminino">Feminino</option>
                             <option value="masculino">Masculino</option>
                             <option value="nao_informar">Prefiro não dizer</option>
                             <option value="outro">Outro...</option>
+
                         </select>
+
                     </div>
 
                     <div class="form-group">
-                        <label for="senha_pessoa">Senha:</label>
-                        <input
-                            type="password"
+
+                        <label for="senha_pessoa">Senha</label>
+
+                        <input type="password"
                             id="senha_pessoa"
                             name="senha_pessoa"
                             autocomplete="new-password"
-                            placeholder="Preencha para cadastrar ou alterar"
-                        >
+                            placeholder="Preencha para cadastrar ou alterar">
+
                     </div>
 
                     <div class="form-group">
-                        <label for="email_pessoa">Email:</label>
-                        <input type="email" id="email_pessoa" name="email_pessoa" required>
+
+                        <label for="email_pessoa">E-mail</label>
+
+                        <input type="email"
+                            id="email_pessoa"
+                            name="email_pessoa"
+                            placeholder="exemplo@email.com"
+                            required>
+
                     </div>
 
                     <div class="form-group">
-                        <label for="telefone_pessoa">Telefone:</label>
-                        <input type="tel" id="telefone_pessoa" name="telefone_pessoa" required>
+
+                        <label for="telefone_pessoa">Telefone</label>
+
+                        <input type="tel"
+                            id="telefone_pessoa"
+                            name="telefone_pessoa"
+                            placeholder="(00) 00000-0000"
+                            required>
+
                     </div>
+
                 </fieldset>
+
             </form>
 
+            <div class="tituloPerfis">
+
+                <h2>Perfis de acesso</h2>
+
+                <p>Defina os perfis associados a esta pessoa.</p>
+
+            </div>
+
             <div class="umParaum">
+
                 <div class="funcionario">
-                    <input type="checkbox" id="checkboxFuncionario" disabled>
-                    <label for="checkboxFuncionario">Funcionário</label>
+
+                    <div class="cabecalhoPerfil">
+
+                        <div class="iconePerfil">
+
+                            <svg viewBox="0 0 24 24"
+                                width="23"
+                                height="23"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.6">
+
+                                <rect x="3" y="7"
+                                    width="18" height="14"
+                                    rx="2"/>
+
+                                <path d="M8 7V4h8v3M3 13h18"/>
+
+                            </svg>
+
+                        </div>
+
+                        <div class="nomePerfil">
+
+                            <h3>Funcionário</h3>
+
+                            <p>Acesso administrativo</p>
+
+                        </div>
+
+                        <input type="checkbox"
+                            id="checkboxFuncionario"
+                            aria-label="Perfil de funcionário"
+                            disabled>
+
+                    </div>
+
+                    <label for="cargo_id_cargo">
+                        Cargo
+                    </label>
 
                     <select id="cargo_id_cargo" disabled>
+
                         <option value="">Cargo</option>
+
                     </select>
 
-                    <label for="salario_funcionario">Salário</label>
-                    <input
-                        type="number"
+                    <label for="salario_funcionario">
+                        Salário
+                    </label>
+
+                    <input type="number"
                         id="salario_funcionario"
-                        placeholder="Salário"
+                        placeholder="0,00"
                         min="0"
                         step="0.01"
-                        disabled
-                    >
+                        disabled>
+
                 </div>
 
                 <div class="cliente">
-                    <input type="checkbox" id="checkboxCliente" disabled>
-                    <label for="checkboxCliente">Cliente</label>
 
-                    <label for="data_cadastro_cliente">Data de cadastro</label>
-                    <input type="date" id="data_cadastro_cliente" disabled>
+                    <div class="cabecalhoPerfil">
+
+                        <div class="iconePerfil">
+
+                            <svg viewBox="0 0 24 24"
+                                width="23"
+                                height="23"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.6">
+
+                                <circle cx="12" cy="7" r="4"/>
+
+                                <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+
+                            </svg>
+
+                        </div>
+
+                        <div class="nomePerfil">
+
+                            <h3>Cliente</h3>
+
+                            <p>Acesso aos eventos e compras</p>
+
+                        </div>
+
+                        <input type="checkbox"
+                            id="checkboxCliente"
+                            aria-label="Perfil de cliente"
+                            disabled>
+
+                    </div>
+
+                    <label for="data_cadastro_cliente">
+                        Data de cadastro
+                    </label>
+
+                    <input type="date"
+                        id="data_cadastro_cliente"
+                        disabled>
+
                 </div>
+
             </div>
+
         </section>
 
-        <section class="list-section">
+        <!-- CONSULTA -->
+
+        <section class="list-section"
+            id="painelConsulta"
+            hidden>
+
+            <div class="cabecalhoConsulta">
+
+                <h2>Pessoas cadastradas</h2>
+
+                <button type="button"
+                    class="btnNovo"
+                    onclick="novaPessoa()">
+                    + Nova pessoa
+                </button>
+
+            </div>
+
+            <div class="barraPesquisa">
+
+                <div class="campoPesquisa">
+
+                    <svg width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8">
+
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m16 16 5 5"/>
+
+                    </svg>
+
+                    <input type="search"
+                        id="pesquisaPessoas"
+                        placeholder="Pesquisar nome, CPF, e-mail..."
+                        aria-label="Pesquisar pessoas"
+                        oninput="filtrarPessoas()">
+
+                </div>
+
+                <button type="button"
+                    class="btnLimpar"
+                    onclick="limparPesquisaPessoas()">
+                    Limpar
+                </button>
+
+            </div>
+
+            <p id="contadorResultados" aria-live="polite"></p>
+
             <div class="table-container">
+
                 <table id="pessoasTable">
+
                     <thead>
+
                         <tr>
                             <th>CPF</th>
                             <th>Nome</th>
-                            <th>Data Nascimento</th>
+                            <th>Data de nascimento</th>
                             <th>Gênero</th>
-                            <th>Email</th>
+                            <th>E-mail</th>
                             <th>Telefone</th>
                         </tr>
+
                     </thead>
 
-                    <tbody id="pessoasTableBody">
-                        <!-- Dados carregados pelo JavaScript -->
-                    </tbody>
+                    <tbody id="pessoasTableBody"></tbody>
+
                 </table>
+
             </div>
+
+            <div id="semResultados" hidden>
+
+                <h3>Nenhuma pessoa encontrada.</h3>
+
+                <p>Tente pesquisar outro termo.</p>
+
+            </div>
+
         </section>
+
     </main>
 
     <footer>
-        <p>© 2026 Sistema CRUD pessoas. Todos os direitos reservados.<br>Juliana Coga - M32 2026</p>
+
+        <div class="logoRodape">
+            AFTER<span>HOURS.</span>
+        </div>
+
+        <p>
+            © 2026 After Hours. Todos os direitos reservados.
+            <br>
+            Juliana Coga — M32 2026
+        </p>
+
     </footer>
 
-    <div id="messageContainer" class="message-container"></div>
+    <div id="messageContainer"
+        class="message-container"
+        role="status">
+    </div>
+
+    <script>
+
+        function trocarAbaPessoa(aba) {
+
+            const cadastro = aba === 'cadastro';
+
+            document.getElementById('painelCadastro').hidden =
+                !cadastro;
+
+            document.getElementById('painelConsulta').hidden =
+                cadastro;
+
+            document.getElementById('abaCadastro')
+                .classList.toggle('ativa', cadastro);
+
+            document.getElementById('abaConsulta')
+                .classList.toggle('ativa', !cadastro);
+
+            document.getElementById('tituloPagina').textContent =
+                cadastro
+                    ? 'Gerenciar pessoas.'
+                    : 'Pessoas cadastradas.';
+
+            document.getElementById('descricaoPagina').textContent =
+                cadastro
+                    ? 'Gerencie os clientes e funcionários do After Hours.'
+                    : 'Consulte as pessoas registradas no sistema.';
+
+            if (!cadastro) {
+                filtrarPessoas();
+            }
+
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        function novaPessoa() {
+
+            trocarAbaPessoa('cadastro');
+
+            const cancelar =
+                document.getElementById('btnCancelar');
+
+            if (getComputedStyle(cancelar).display !== 'none') {
+                cancelar.click();
+            }
+
+            const campo =
+                document.getElementById('searchId');
+
+            campo.focus();
+        }
+
+        function normalizarPesquisaPessoa(texto) {
+
+            return String(texto ?? '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .trim();
+        }
+
+        function filtrarPessoas() {
+
+            const pesquisa = normalizarPesquisaPessoa(
+                document.getElementById('pesquisaPessoas').value
+            );
+
+            const linhas = Array.from(
+                document.querySelectorAll('#pessoasTableBody tr')
+            ).filter(linha => linha.cells.length === 6);
+
+            let encontrados = 0;
+
+            linhas.forEach(linha => {
+
+                const texto = normalizarPesquisaPessoa(
+                    linha.textContent
+                );
+
+                const cpf = linha.cells[0]
+                    .textContent.replace(/\D/g, '');
+
+                const corresponde = pesquisa
+                    .split(/\s+/)
+                    .every(termo =>
+                        texto.includes(termo) ||
+                        (/^\d+$/.test(termo) && cpf.includes(termo))
+                    );
+
+                linha.hidden = !corresponde;
+
+                if (corresponde) {
+                    encontrados++;
+                }
+
+            });
+
+            document.getElementById(
+                'contadorResultados'
+            ).textContent =
+                `${encontrados} de ${linhas.length} pessoas`;
+
+            document.getElementById(
+                'semResultados'
+            ).hidden =
+                encontrados !== 0 || linhas.length === 0;
+        }
+
+        function limparPesquisaPessoas() {
+
+            document.getElementById(
+                'pesquisaPessoas'
+            ).value = '';
+
+            filtrarPessoas();
+
+            document.getElementById(
+                'pesquisaPessoas'
+            ).focus();
+        }
+
+        const tabelaPessoas =
+            document.getElementById('pessoasTableBody');
+
+        tabelaPessoas.addEventListener('click', evento => {
+
+            if (evento.target.closest('.btn-id')) {
+
+                trocarAbaPessoa('cadastro');
+
+            }
+
+        });
+
+        const observadorPessoas = new MutationObserver(() => {
+
+            filtrarPessoas();
+
+        });
+
+        observadorPessoas.observe(tabelaPessoas, {
+            childList: true,
+            subtree: true
+        });
+
+    </script>
+
 </body>
 
 </html>

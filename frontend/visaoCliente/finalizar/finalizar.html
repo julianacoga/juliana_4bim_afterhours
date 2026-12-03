@@ -5,52 +5,184 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Finalizar Compra | After Hours</title>
+
     <link rel="stylesheet" href="/visaoCliente/finalizar/finalizar.css">
+
     <script src="/visaoCliente/finalizar/finalizar.js" defer></script>
 </head>
 
 <body>
-    <header>
-        <div class="topo">
-            <a href="/login/visaocliente">AFTER HOURS.</a>
-            <h1>Finalizar compra</h1>
-            <p>Confira os ingressos antes de continuar.</p>
-        </div>
+
+    <header class="topbar">
+
+        <a href="/login/visaoclientecarrinho" class="voltar">
+            ← Voltar ao carrinho
+        </a>
+
+        <a href="/login/visaocliente" class="logo">
+            AFTER<span>HOURS.</span>
+        </a>
+
     </header>
 
     <main class="container">
-        <p>AFTER HOURS / CHECKOUT</p>
-        <h2>Confirme seu pedido.</h2>
 
-        <table id="lista-finalizar">
-            <thead>
-                <tr>
-                    <th>Evento</th>
-                    <th>Ingresso</th>
-                    <th>Preço</th>
-                    <th>Quantidade</th>
-                    <th>Subtotal</th>
-                </tr>
-            </thead>
-            <tbody id="listaFinalizar"></tbody>
-        </table>
+        <div class="etapasCompra">
 
-        <h2 id="total-final">Total: R$ 0,00</h2>
+            <div class="etapa concluida">
+                <span>✓</span>
+                Carrinho
+            </div>
 
-        <div class="container-botoes">
-            <button type="button"
-                onclick="window.location.href='/login/visaoclientecarrinho'">
-                ← Voltar ao carrinho
-            </button>
+            <div class="linhaEtapa concluida"></div>
 
-            <button type="button" id="btn-finalizar" disabled>
-                CONFIRMAR PEDIDO ↗
-            </button>
+            <div class="etapa ativa">
+                <span>02</span>
+                Confirmação
+            </div>
+
+            <div class="linhaEtapa"></div>
+
+            <div class="etapa">
+                <span>03</span>
+                Pagamento
+            </div>
+
         </div>
 
-        <p id="mensagem-finalizar" role="status"></p>
+        <div class="tituloPagina">
+
+            <p class="etiqueta">
+                AFTER HOURS / CHECKOUT
+            </p>
+
+            <h1>Confirme seu pedido<span>.</span></h1>
+
+            <p>
+                Confira os ingressos selecionados antes de continuar.
+            </p>
+
+        </div>
+
+        <div class="layoutCompra">
+
+            <section class="painelIngressos">
+
+                <div class="cabecalhoPainel">
+
+                    <p class="etiqueta">SEUS INGRESSOS</p>
+
+                    <h2>Detalhes do pedido</h2>
+
+                </div>
+
+                <div class="tabelaContainer">
+
+                    <table id="lista-finalizar">
+
+                        <thead>
+                            <tr>
+                                <th>Evento</th>
+                                <th>Ingresso</th>
+                                <th>Preço</th>
+                                <th>Quantidade</th>
+                                <th>Subtotal</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="listaFinalizar"></tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="aviso">
+
+                    <svg width="20" height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        aria-hidden="true">
+
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 11v6M12 7h.01"/>
+
+                    </svg>
+
+                    <p>
+                        Confira os eventos, as modalidades e as
+                        quantidades antes de confirmar seu pedido.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <aside class="resumoCompra">
+
+                <p class="etiqueta">RESUMO DA COMPRA</p>
+
+                <h2>Seu pedido<span>.</span></h2>
+
+                <p class="descricaoResumo">
+                    Você está a um passo de garantir seus ingressos.
+                </p>
+
+                <div class="totalCompra">
+
+                    <h2 id="total-final">
+                        Total: R$ 0,00
+                    </h2>
+
+                </div>
+
+                <div class="container-botoes">
+
+                    <button type="button"
+                        id="btn-finalizar"
+                        disabled>
+
+                        CONFIRMAR PEDIDO ↗
+
+                    </button>
+
+                    <a href="/login/visaoclientecarrinho"
+                        class="btnRevisar">
+
+                        Revisar carrinho
+
+                    </a>
+
+                </div>
+
+                <p id="mensagem-finalizar" role="status"></p>
+
+                <div class="avisoResumo">
+                    Após confirmar, você será direcionado
+                    para a etapa de pagamento.
+                </div>
+
+            </aside>
+
+        </div>
+
     </main>
+
+    <footer>
+
+        <div class="logoRodape">
+            AFTER<span>HOURS.</span>
+        </div>
+
+        <p>YOUR NIGHT STARTS HERE.</p>
+
+        <small>© 2026 After Hours.</small>
+
+    </footer>
+
 </body>
 
 </html>

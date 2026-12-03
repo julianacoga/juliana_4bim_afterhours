@@ -1,56 +1,378 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CRUD Cargo</title>
+    <title>Cargos | After Hours</title>
     <link rel="stylesheet" href="cargo.css">
 </head>
 
 <body onload="listar()">
+
     <header>
-        <h1>Cadastro de Cargos</h1>
-        <p>Gerencie os cargos do sistema.</p>
+        <div class="cabecalhoTopo">
+
+            <a href="/menu" class="btnVoltar">
+                ← Voltar ao menu
+            </a>
+
+            <div class="logo">
+                AFTER<span>HOURS.</span>
+            </div>
+
+            <nav class="abasCrud">
+
+                <button id="abaCadastro"
+                    class="abaCrud ativa"
+                    onclick="trocarAba('cadastro')">
+                    Cadastro de cargos
+                </button>
+
+                <button id="abaConsulta"
+                    class="abaCrud"
+                    onclick="trocarAba('consulta')">
+                    Cargos cadastrados
+                </button>
+
+            </nav>
+
+        </div>
     </header>
 
     <main class="container-master">
-        <div class="conteudo-principal">
-            <section class="form-esquerda">
-                <h2>Dados do Cargo</h2>
-                
-                <label for="inputId_cargo">ID do Cargo</label>
-                <div class="linha-id">
-                    <input type="number" name="inputId_cargo" id="inputId_cargo" placeholder="Ex: 1" min="1">
-                    <input type="button" value="Procure" id="btProcure" onclick="procure()">
-                    <input type="button" value="Inserir" id="btInserir" onclick="inserir()" style="display:none;">
-                    <input type="button" value="Alterar" id="btAlterar" onclick="alterar()" style="display:none;">
-                    <input type="button" value="Excluir" id="btExcluir" onclick="excluir()" style="display:none;">
-                </div>
 
-                <label for="inputNome_cargo">Nome do Cargo</label>
-                <input type="text" name="inputNome_cargo" id="inputNome_cargo" placeholder="Ex: Gerente">
+        <div class="tituloPagina">
 
-                <div id="divAviso">Informe o ID do cargo e clique em Procure</div>
+            <span class="etiqueta">
+                ADMINISTRAÇÃO / CARGOS
+            </span>
 
-                <div class="botoes-acao">
-                    <input type="button" value="Salvar" id="btSalvar" onclick="salvar()" style="display:none;">
-                    <input type="button" value="Cancelar" id="btCancelar" onclick="cancelarOperacao()" style="display:none;">
-                </div>
-            </section>
+            <h1 id="tituloPagina">
+                Gerenciar cargos.
+            </h1>
+
+            <p id="descricaoPagina">
+                Cadastre e gerencie os cargos dos funcionários.
+            </p>
+
         </div>
 
-        <section class="lista-cargos">
-            <h3>Cargos Cadastrados</h3>
-            <div id="outputSaida">Carregando...</div>
+        <div class="conteudo-principal" id="painelCadastro">
+
+            <section class="form-esquerda">
+
+                <h2>Dados do cargo</h2>
+
+                <label for="inputId_cargo">
+                    ID do cargo
+                </label>
+
+                <div class="linha-id">
+
+                    <input type="number"
+                        name="inputId_cargo"
+                        id="inputId_cargo"
+                        placeholder="Ex: 1"
+                        min="1">
+
+                    <input type="button"
+                        value="Procure"
+                        id="btProcure"
+                        onclick="procure()">
+
+                    <input type="button"
+                        value="Inserir"
+                        id="btInserir"
+                        onclick="inserir()"
+                        style="display:none;">
+
+                    <input type="button"
+                        value="Alterar"
+                        id="btAlterar"
+                        onclick="alterar()"
+                        style="display:none;">
+
+                    <input type="button"
+                        value="Excluir"
+                        id="btExcluir"
+                        onclick="excluir()"
+                        style="display:none;">
+
+                </div>
+
+                <label for="inputNome_cargo">
+                    Nome do cargo
+                </label>
+
+                <input type="text"
+                    name="inputNome_cargo"
+                    id="inputNome_cargo"
+                    placeholder="Ex: Gerente">
+
+                <div id="divAviso" aria-live="polite">
+                    Informe o ID do cargo e clique em Procure.
+                </div>
+
+                <div class="botoes-acao">
+
+                    <input type="button"
+                        value="Cancelar"
+                        id="btCancelar"
+                        onclick="cancelarOperacao()"
+                        style="display:none;">
+
+                    <input type="button"
+                        value="Salvar"
+                        id="btSalvar"
+                        onclick="salvar()"
+                        style="display:none;">
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <section class="lista-cargos"
+            id="painelConsulta"
+            hidden>
+
+            <div class="cabecalhoConsulta">
+
+                <h2>Cargos cadastrados</h2>
+
+                <button class="btnNovo"
+                    onclick="trocarAba('cadastro')">
+                    + Novo cargo
+                </button>
+
+            </div>
+
+            <div class="barraPesquisa">
+
+                <div class="campoPesquisa">
+
+                    <svg width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8">
+
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m16 16 5 5"/>
+
+                    </svg>
+
+                    <input type="search"
+                        id="pesquisaCargos"
+                        placeholder="Pesquisar por ID ou nome do cargo..."
+                        aria-label="Pesquisar cargos"
+                        oninput="filtrarCargos()">
+
+                </div>
+
+                <button class="btnLimpar"
+                    onclick="limparPesquisa()">
+                    Limpar
+                </button>
+
+            </div>
+
+            <p id="contadorResultados"
+                aria-live="polite">
+            </p>
+
+            <div id="outputSaida">
+                Carregando...
+            </div>
+
+            <div id="semResultados" hidden>
+                Nenhum cargo encontrado.
+            </div>
+
         </section>
+
     </main>
 
     <footer>
-        <p>&copy; 2026 Sistema CRUD Cargo. Todos os direitos reservados. <br> Juliana Coga - M32 2026 </p>
+
+        <div class="logoRodape">
+            AFTER<span>HOURS.</span>
+        </div>
+
+        <p>
+            &copy; 2026 After Hours. Todos os direitos reservados.
+            <br>
+            Juliana Coga — M32 2026
+        </p>
+
     </footer>
 
     <script src="./cargo.js"></script>
+
+    <script>
+
+        function trocarAba(aba) {
+
+            const cadastro = aba === 'cadastro';
+
+            document.getElementById('painelCadastro').hidden =
+                !cadastro;
+
+            document.getElementById('painelConsulta').hidden =
+                cadastro;
+
+            document.getElementById('abaCadastro')
+                .classList.toggle('ativa', cadastro);
+
+            document.getElementById('abaConsulta')
+                .classList.toggle('ativa', !cadastro);
+
+            document.getElementById('tituloPagina').textContent =
+                cadastro
+                    ? 'Gerenciar cargos.'
+                    : 'Cargos cadastrados.';
+
+            document.getElementById('descricaoPagina').textContent =
+                cadastro
+                    ? 'Cadastre e gerencie os cargos dos funcionários.'
+                    : 'Pesquise e consulte os cargos registrados no sistema.';
+
+            if (!cadastro) {
+                filtrarCargos();
+            }
+
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        function normalizarTexto(texto) {
+
+            return String(texto ?? '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .trim();
+        }
+
+        function filtrarCargos() {
+
+            const pesquisa = normalizarTexto(
+                document.getElementById('pesquisaCargos').value
+            );
+
+            const saida = document.getElementById('outputSaida');
+
+            const contador =
+                document.getElementById('contadorResultados');
+
+            const semResultados =
+                document.getElementById('semResultados');
+
+            const tabela = saida.querySelector('table');
+
+            let registros;
+
+            if (tabela) {
+
+                registros = Array.from(
+                    tabela.querySelectorAll('tr')
+                ).filter(linha => linha.querySelector('td'));
+
+            } else {
+
+                registros = Array.from(saida.children)
+                    .filter(elemento =>
+                        !['BR', 'HR'].includes(elemento.tagName)
+                    );
+
+                // Compatibilidade com listagens separadas por BR.
+                if (!registros.length && saida.querySelector('br')) {
+
+                    const partes = saida.innerHTML
+                        .split(/<br\s*\/?>/gi)
+                        .filter(parte => parte.trim());
+
+                    const fragmento = document.createDocumentFragment();
+
+                    partes.forEach(parte => {
+
+                        const registro = document.createElement('div');
+
+                        registro.className = 'registroCargo';
+                        registro.innerHTML = parte;
+
+                        fragmento.appendChild(registro);
+                    });
+
+                    saida.replaceChildren(fragmento);
+
+                    registros = Array.from(saida.children);
+                }
+            }
+
+            if (!registros.length) {
+
+                contador.textContent = '';
+                semResultados.hidden = true;
+
+                return;
+            }
+
+            let encontrados = 0;
+
+            registros.forEach(registro => {
+
+                const texto = normalizarTexto(
+                    registro.textContent
+                );
+
+                const corresponde = pesquisa
+                    .split(/\s+/)
+                    .every(termo => texto.includes(termo));
+
+                registro.hidden = !corresponde;
+
+                if (corresponde) {
+                    encontrados++;
+                }
+
+            });
+
+            contador.textContent =
+                `${encontrados} de ${registros.length} cargos`;
+
+            semResultados.hidden = encontrados !== 0;
+        }
+
+        function limparPesquisa() {
+
+            document.getElementById('pesquisaCargos').value = '';
+
+            filtrarCargos();
+
+            document.getElementById('pesquisaCargos').focus();
+        }
+
+        const observadorCargos = new MutationObserver(() => {
+            filtrarCargos();
+        });
+
+        observadorCargos.observe(
+            document.getElementById('outputSaida'),
+            {
+                childList: true,
+                subtree: true
+            }
+        );
+
+    </script>
+
 </body>
 
 </html>

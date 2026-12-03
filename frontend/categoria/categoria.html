@@ -5,71 +5,467 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CRUD Categorias</title>
+    <title>Categorias | After Hours</title>
     <link rel="stylesheet" href="categoria.css">
 </head>
 
 <body onload="listar()">
 
     <header>
-        <a href="../menu/menu.html" class="btn-voltar">
-            ← Voltar ao menu
-        </a>
+        <div class="cabecalhoTopo">
 
-        <h1>Cadastro de Categorias</h1>
-        <p>Gerencie as categorias do sistema.</p>
+            <a href="/menu" class="btnVoltar">
+                ← Voltar ao menu
+            </a>
+
+            <div class="logo">
+                AFTER<span>HOURS.</span>
+            </div>
+
+            <nav class="abasCrud">
+
+                <button type="button"
+                    id="abaCadastro"
+                    class="abaCrud ativa"
+                    onclick="trocarAba('cadastro')">
+                    Cadastro de categorias
+                </button>
+
+                <button type="button"
+                    id="abaConsulta"
+                    class="abaCrud"
+                    onclick="trocarAba('consulta')">
+                    Categorias cadastradas
+                </button>
+
+            </nav>
+
+        </div>
     </header>
 
     <main class="container-master">
-        <div class="conteudo-principal">
+
+        <div class="tituloPagina">
+
+            <span class="etiqueta">
+                ADMINISTRAÇÃO / CATEGORIAS
+            </span>
+
+            <h1 id="tituloPagina">
+                Gerenciar categorias.
+            </h1>
+
+            <p id="descricaoPagina">
+                Organize os eventos do sistema em diferentes categorias.
+            </p>
+
+        </div>
+
+        <!-- CADASTRO -->
+
+        <div class="conteudo-principal" id="painelCadastro">
+
             <section class="form-esquerda">
+
                 <h2>Dados da categoria</h2>
 
-                <label for="inputId_categoria">ID da categoria:</label>
+                <label for="inputId_categoria">
+                    ID da categoria
+                </label>
+
                 <div class="linha-id">
-                    <input
-                        type="number"
+
+                    <input type="number"
                         name="inputId_categoria"
                         id="inputId_categoria"
-                        placeholder="Digite o ID para pesquisar"
-                    >
+                        placeholder="Digite o ID"
+                        min="1">
 
-                    <input type="button" value="Procure" id="btProcure" onclick="procure()">
-                    <input type="button" value="Inserir" id="btInserir" onclick="inserir()">
-                    <input type="button" value="Alterar" id="btAlterar" onclick="alterar()" style="display:none;">
-                    <input type="button" value="Excluir" id="btExcluir" onclick="excluir()" style="display:none;">
+                    <input type="button"
+                        value="Procure"
+                        id="btProcure"
+                        onclick="procure()">
+
+                    <input type="button"
+                        value="Inserir"
+                        id="btInserir"
+                        onclick="inserir()">
+
+                    <input type="button"
+                        value="Alterar"
+                        id="btAlterar"
+                        onclick="alterar()"
+                        style="display:none;">
+
+                    <input type="button"
+                        value="Excluir"
+                        id="btExcluir"
+                        onclick="excluir()"
+                        style="display:none;">
+
                 </div>
 
-                <label for="inputNome_categoria">Nome da Categoria:</label>
-                <input
-                    type="text"
+                <label for="inputNome_categoria">
+                    Nome da categoria
+                </label>
+
+                <input type="text"
                     name="inputNome_categoria"
                     id="inputNome_categoria"
-                    placeholder="Ex: Shows"
-                >
+                    placeholder="Ex: Shows">
 
-                <div id="divAviso">
+                <div id="divAviso" aria-live="polite">
                     Digite um ID para pesquisar ou clique em Inserir para cadastrar.
                 </div>
 
                 <div class="botoes-acao">
-                    <input type="button" value="Salvar" id="btSalvar" onclick="salvar()" style="display:none;">
-                    <input type="button" value="Cancelar" id="btCancelar" onclick="cancelarOperacao()" style="display:none;">
+
+                    <input type="button"
+                        value="Cancelar"
+                        id="btCancelar"
+                        onclick="cancelarOperacao()"
+                        style="display:none;">
+
+                    <input type="button"
+                        value="Salvar"
+                        id="btSalvar"
+                        onclick="salvar()"
+                        style="display:none;">
+
                 </div>
+
             </section>
+
         </div>
 
-        <section class="lista-categorias">
-            <h3>Categorias Cadastradas</h3>
-            <div id="outputSaida">Carregando...</div>
+        <!-- CONSULTA -->
+
+        <section class="lista-categorias"
+            id="painelConsulta"
+            hidden>
+
+            <div class="cabecalhoConsulta">
+
+                <h2>Categorias cadastradas</h2>
+
+                <button type="button"
+                    class="btnNovo"
+                    onclick="novaCategoria()">
+                    + Nova categoria
+                </button>
+
+            </div>
+
+            <div class="barraPesquisa">
+
+                <div class="campoPesquisa">
+
+                    <svg width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        aria-hidden="true">
+
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m16 16 5 5"/>
+
+                    </svg>
+
+                    <input type="search"
+                        id="pesquisaCategorias"
+                        placeholder="Pesquisar por ID ou categoria..."
+                        aria-label="Pesquisar categorias"
+                        oninput="filtrarCategorias()">
+
+                </div>
+
+                <button type="button"
+                    class="btnLimpar"
+                    onclick="limparPesquisa()">
+                    Limpar
+                </button>
+
+            </div>
+
+            <p id="contadorResultados"
+                aria-live="polite">
+            </p>
+
+            <div id="outputSaida">
+                Carregando...
+            </div>
+
+            <div id="semResultados" hidden>
+
+                <h3>Nenhuma categoria encontrada.</h3>
+
+                <p>Tente pesquisar outro termo.</p>
+
+            </div>
+
         </section>
+
     </main>
 
     <footer>
-        <p>&copy; 2026 After Hours. Todos os direitos reservados.<br>Juliana Coga - M32 2026</p>
+
+        <div class="logoRodape">
+            AFTER<span>HOURS.</span>
+        </div>
+
+        <p>
+            &copy; 2026 After Hours. Todos os direitos reservados.
+            <br>
+            Juliana Coga — M32 2026
+        </p>
+
     </footer>
 
     <script src="./categoria.js"></script>
 
+    <script>
+
+        function trocarAba(aba) {
+
+            const cadastro = aba === 'cadastro';
+
+            document.getElementById('painelCadastro').hidden =
+                !cadastro;
+
+            document.getElementById('painelConsulta').hidden =
+                cadastro;
+
+            document.getElementById('abaCadastro')
+                .classList.toggle('ativa', cadastro);
+
+            document.getElementById('abaConsulta')
+                .classList.toggle('ativa', !cadastro);
+
+            document.getElementById('tituloPagina').textContent =
+                cadastro
+                    ? 'Gerenciar categorias.'
+                    : 'Categorias cadastradas.';
+
+            document.getElementById('descricaoPagina').textContent =
+                cadastro
+                    ? 'Organize os eventos do sistema em diferentes categorias.'
+                    : 'Pesquise e consulte as categorias registradas no sistema.';
+
+            if (!cadastro) {
+                filtrarCategorias();
+            }
+
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        function novaCategoria() {
+
+            cancelarOperacao();
+
+            trocarAba('cadastro');
+
+            inserir();
+        }
+
+        function normalizarTexto(texto) {
+
+            return String(texto ?? '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .trim();
+        }
+
+        function organizarCategorias() {
+
+            const saida =
+                document.getElementById('outputSaida');
+
+            if (!saida.querySelector('br')) {
+                return;
+            }
+
+            const partes = saida.innerHTML
+                .split(/<br\s*\/?>/gi)
+                .filter(parte => parte.trim());
+
+            const fragmento =
+                document.createDocumentFragment();
+
+            partes.forEach(parte => {
+
+                const temporario =
+                    document.createElement('div');
+
+                temporario.innerHTML = parte;
+
+                const texto =
+                    temporario.textContent.trim();
+
+                const dados =
+                    texto.match(/^\[(\d+)\]\s*-\s*(.+)$/s);
+
+                if (!dados) {
+                    return;
+                }
+
+                const id = dados[1];
+
+                const nome = dados[2].trim();
+
+                const registro =
+                    document.createElement('div');
+
+                registro.className = 'registroCategoria';
+
+                const identificador =
+                    document.createElement('span');
+
+                identificador.className = 'idCategoria';
+
+                identificador.textContent = '#' + id;
+
+                const nomeCategoria =
+                    document.createElement('span');
+
+                nomeCategoria.className = 'nomeCategoria';
+
+                nomeCategoria.textContent = nome;
+
+                const botao =
+                    document.createElement('button');
+
+                botao.type = 'button';
+
+                botao.className = 'btnEditarTabela';
+
+                botao.textContent = 'Editar';
+
+                botao.onclick = async () => {
+
+                    cancelarOperacao();
+
+                    trocarAba('cadastro');
+
+                    document.getElementById(
+                        'inputId_categoria'
+                    ).value = id;
+
+                    await procure();
+                };
+
+                registro.append(
+                    identificador,
+                    nomeCategoria,
+                    botao
+                );
+
+                fragmento.appendChild(registro);
+
+            });
+
+            if (fragmento.childNodes.length) {
+                saida.replaceChildren(fragmento);
+            }
+        }
+
+        function filtrarCategorias() {
+
+            organizarCategorias();
+
+            const pesquisa = normalizarTexto(
+                document.getElementById(
+                    'pesquisaCategorias'
+                ).value
+            );
+
+            const registros = Array.from(
+                document.querySelectorAll(
+                    '#outputSaida .registroCategoria'
+                )
+            );
+
+            const contador =
+                document.getElementById('contadorResultados');
+
+            const semResultados =
+                document.getElementById('semResultados');
+
+            if (!registros.length) {
+
+                contador.textContent = '';
+
+                semResultados.hidden = true;
+
+                return;
+            }
+
+            let encontrados = 0;
+
+            registros.forEach(registro => {
+
+                const id = registro
+                    .querySelector('.idCategoria')
+                    .textContent;
+
+                const nome = registro
+                    .querySelector('.nomeCategoria')
+                    .textContent;
+
+                const texto = normalizarTexto(
+                    id + ' ' + nome
+                );
+
+                const corresponde = pesquisa
+                    .split(/\s+/)
+                    .every(termo => texto.includes(termo));
+
+                registro.hidden = !corresponde;
+
+                if (corresponde) {
+                    encontrados++;
+                }
+            });
+
+            contador.textContent =
+                `${encontrados} de ${registros.length} categorias`;
+
+            semResultados.hidden = encontrados !== 0;
+        }
+
+        function limparPesquisa() {
+
+            document.getElementById(
+                'pesquisaCategorias'
+            ).value = '';
+
+            filtrarCategorias();
+
+            document.getElementById(
+                'pesquisaCategorias'
+            ).focus();
+        }
+
+        const observadorCategorias =
+            new MutationObserver(() => {
+                filtrarCategorias();
+            });
+
+        observadorCategorias.observe(
+            document.getElementById('outputSaida'),
+            {
+                childList: true,
+                subtree: true
+            }
+        );
+
+    </script>
+
 </body>
+
 </html>

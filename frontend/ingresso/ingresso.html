@@ -11,83 +11,310 @@
 
 <body onload="inicializar()">
 
-    <header class="cabecalho">
-        <a href="../menu/menu.html" class="btn-voltar">
-            ← Voltar ao menu
-        </a>
+    <header>
 
-        <div class="cabecalho-texto">
-            <span class="identificador">AFTER HOURS / ADMINISTRAÇÃO</span>
-            <h1>Cadastro de ingressos</h1>
-            <p>Gerencie as modalidades e a disponibilidade dos seus eventos.</p>
+        <div class="cabecalhoTopo">
+
+            <a href="/menu" class="btnVoltar">
+                ← Voltar ao menu
+            </a>
+
+            <div class="logo">
+                AFTER<span>HOURS.</span>
+            </div>
+
+            <nav class="abasCrud">
+
+                <button type="button"
+                    id="abaCadastro"
+                    class="abaCrud ativa"
+                    onclick="trocarAbaIngresso('cadastro')">
+                    Cadastro de ingressos
+                </button>
+
+                <button type="button"
+                    id="abaConsulta"
+                    class="abaCrud"
+                    onclick="trocarAbaIngresso('consulta')">
+                    Ingressos cadastrados
+                </button>
+
+            </nav>
+
         </div>
+
     </header>
 
     <main class="container-master">
 
-        <section class="form-ingressos">
+        <div class="tituloPagina">
+
+            <span class="etiqueta">
+                ADMINISTRAÇÃO / INGRESSOS
+            </span>
+
+            <h1 id="tituloPagina">
+                Gerenciar ingressos.
+            </h1>
+
+            <p id="descricaoPagina">
+                Gerencie as modalidades e a disponibilidade dos seus eventos.
+            </p>
+
+        </div>
+
+        <!-- CADASTRO -->
+
+        <section class="form-ingressos" id="painelCadastro">
 
             <div class="titulo-secao">
-                <span class="linha-destaque"></span>
+
                 <h2>Modalidades do evento</h2>
-                <p>Selecione um evento e configure seus tipos de ingresso.</p>
+
+                <p>
+                    Selecione um evento e configure seus tipos de ingresso.
+                </p>
+
             </div>
 
             <label for="selectEvento">Evento</label>
+
             <select id="selectEvento">
                 <option value="">Carregando eventos...</option>
             </select>
 
             <div id="listaModalidades"></div>
 
-            <button type="button" id="btAdicionar" onclick="adicionarModalidade()">
+            <button type="button"
+                id="btAdicionar"
+                onclick="adicionarModalidade()">
                 + Adicionar modalidade
             </button>
 
-            <div id="divAviso">
+            <div id="divAviso" aria-live="polite">
                 Selecione um evento e cadastre suas modalidades.
             </div>
 
             <div class="acoes-formulario">
-                <button type="button" id="btSalvar" onclick="salvarIngressos()">
+
+                <button type="button"
+                    id="btSalvar"
+                    onclick="salvarIngressos()">
                     Salvar ingressos
                 </button>
+
             </div>
 
         </section>
 
-        
-<section class="lista-ingresso">
+        <!-- CONSULTA -->
 
-    <details class="painel-ingressos">
-        <summary>
-            <div class="titulo-listagem">
-                <span class="linha-destaque azul"></span>
-                <div>
-                    <h2>Ingressos cadastrados</h2>
-                    <p>Consulte os ingressos registrados no sistema.</p>
-                </div>
+        <section class="lista-ingresso"
+            id="painelConsulta"
+            hidden>
+
+            <div class="cabecalhoConsulta">
+
+                <h2>Todos os ingressos</h2>
+
+                <button type="button"
+                    class="btnNovo"
+                    onclick="trocarAbaIngresso('cadastro')">
+                    + Novo ingresso
+                </button>
+
             </div>
 
-            <span class="seta-painel">⌄</span>
-        </summary>
+            <div class="barraPesquisa">
 
-        <div class="conteudo-tabela">
-            <div id="outputSaida">Carregando...</div>
-        </div>
-    </details>
+                <div class="campoPesquisa">
 
-</section>
+                    <svg width="20" height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8">
 
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m16 16 5 5"/>
+
+                    </svg>
+
+                    <input type="search"
+                        id="pesquisaIngressos"
+                        placeholder="Pesquisar evento, modalidade, preço..."
+                        aria-label="Pesquisar ingressos"
+                        oninput="filtrarIngressos()">
+
+                </div>
+
+                <button type="button"
+                    class="btnLimpar"
+                    onclick="limparPesquisaIngresso()">
+                    Limpar
+                </button>
+
+            </div>
+
+            <p id="contadorResultados"
+                aria-live="polite">
+            </p>
+
+            <div id="outputSaida">
+                Carregando ingressos...
+            </div>
+
+            <div id="semResultados" hidden>
+
+                <h3>Nenhum ingresso encontrado.</h3>
+
+                <p>Tente pesquisar outro termo.</p>
+
+            </div>
+
+        </section>
 
     </main>
 
     <footer>
-        <p>© 2026 After Hours. Todos os direitos reservados.</p>
-        <p>Juliana Coga — M32 2026</p>
+
+        <div class="logoRodape">
+            AFTER<span>HOURS.</span>
+        </div>
+
+        <p>
+            © 2026 After Hours. Todos os direitos reservados.
+            <br>
+            Juliana Coga — M32 2026
+        </p>
+
     </footer>
 
     <script src="./ingresso.js"></script>
 
+    <script>
+
+        function trocarAbaIngresso(aba) {
+
+            const cadastro = aba === 'cadastro';
+
+            document.getElementById('painelCadastro').hidden =
+                !cadastro;
+
+            document.getElementById('painelConsulta').hidden =
+                cadastro;
+
+            document.getElementById('abaCadastro')
+                .classList.toggle('ativa', cadastro);
+
+            document.getElementById('abaConsulta')
+                .classList.toggle('ativa', !cadastro);
+
+            document.getElementById('tituloPagina').textContent =
+                cadastro
+                    ? 'Gerenciar ingressos.'
+                    : 'Ingressos cadastrados.';
+
+            document.getElementById('descricaoPagina').textContent =
+                cadastro
+                    ? 'Gerencie as modalidades e a disponibilidade dos seus eventos.'
+                    : 'Pesquise e consulte os ingressos registrados no sistema.';
+
+            if (!cadastro) {
+                filtrarIngressos();
+            }
+
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        function normalizarPesquisaIngresso(texto) {
+
+            return String(texto ?? '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .trim();
+        }
+
+        function filtrarIngressos() {
+
+            const pesquisa = normalizarPesquisaIngresso(
+                document.getElementById('pesquisaIngressos').value
+            );
+
+            const tabela =
+                document.querySelector('#outputSaida table');
+
+            const contador =
+                document.getElementById('contadorResultados');
+
+            const semResultados =
+                document.getElementById('semResultados');
+
+            if (!tabela) {
+
+                contador.textContent = '';
+                semResultados.hidden = true;
+
+                return;
+            }
+
+            const linhas = Array.from(
+                tabela.querySelectorAll('tbody tr')
+            );
+
+            let encontrados = 0;
+
+            linhas.forEach(linha => {
+
+                const texto = normalizarPesquisaIngresso(
+                    linha.textContent
+                );
+
+                const corresponde = pesquisa
+                    .split(/\s+/)
+                    .every(termo => texto.includes(termo));
+
+                linha.hidden = !corresponde;
+
+                if (corresponde) {
+                    encontrados++;
+                }
+            });
+
+            contador.textContent =
+                `${encontrados} de ${linhas.length} ingressos`;
+
+            semResultados.hidden =
+                encontrados !== 0 || linhas.length === 0;
+        }
+
+        function limparPesquisaIngresso() {
+
+            document.getElementById('pesquisaIngressos').value = '';
+
+            filtrarIngressos();
+
+            document.getElementById('pesquisaIngressos').focus();
+        }
+
+        const observadorIngressos = new MutationObserver(() => {
+            filtrarIngressos();
+        });
+
+        observadorIngressos.observe(
+            document.getElementById('outputSaida'),
+            {
+                childList: true,
+                subtree: true
+            }
+        );
+
+    </script>
+
 </body>
+
 </html>

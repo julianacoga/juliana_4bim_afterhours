@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,75 +8,320 @@
     <link rel="stylesheet" href="formaPagamento.css">
     <script src="formaPagamento.js" defer></script>
 </head>
+
 <body>
 
-<header class="topbar">
-    <a href="/menu" class="logo">
-        AFTER<span>HOURS.</span>
-    </a>
-    <a href="/menu" class="voltar">← Voltar ao menu</a>
-</header>
+    <header class="topbar">
 
-<main class="container">
+        <div class="cabecalhoTopo">
 
-    <div class="heading">
-        <p class="etiqueta">AFTER HOURS / ADMINISTRAÇÃO</p>
-        <h1>Formas de <span>pagamento.</span></h1>
-        <p>Gerencie as opções disponíveis para os clientes.</p>
-    </div>
+            <a href="/menu" class="voltar">
+                ← Voltar ao menu
+            </a>
 
-    <div class="layout">
+            <a href="/menu" class="logo">
+                AFTER<span>HOURS.</span>
+            </a>
 
-        <section class="painel">
-            <p class="etiqueta">CADASTRO</p>
-            <h2 id="tituloFormulario">Nova forma de pagamento</h2>
+            <nav class="abasCrud">
 
-            <form id="formPagamento">
-                <input type="hidden" id="idForma">
-
-                <label for="nomeForma">Nome da forma</label>
-                <input
-                    type="text"
-                    id="nomeForma"
-                    placeholder="Ex.: Pix"
-                    maxlength="100"
-                    required
-                >
-
-                <button type="submit" class="salvar">
-                    SALVAR FORMA ↗
+                <button type="button"
+                    id="abaCadastro"
+                    class="abaCrud ativa"
+                    onclick="trocarAba('cadastro')">
+                    Cadastro
                 </button>
 
-                <button type="button" id="cancelar" class="cancelar"
-                        hidden>
-                    Cancelar edição
+                <button type="button"
+                    id="abaConsulta"
+                    class="abaCrud"
+                    onclick="trocarAba('consulta')">
+                    Formas cadastradas
                 </button>
-            </form>
-        </section>
 
-        <section class="painel">
-            <div class="lista-heading">
-                <div>
-                    <p class="etiqueta">GERENCIAMENTO</p>
-                    <h2>Formas cadastradas</h2>
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main class="container">
+
+        <div class="heading">
+
+            <p class="etiqueta">
+                ADMINISTRAÇÃO / FORMAS DE PAGAMENTO
+            </p>
+
+            <h1 id="tituloPagina">
+                Formas de pagamento.
+            </h1>
+
+            <p id="descricaoPagina">
+                Gerencie as opções disponíveis para os clientes.
+            </p>
+
+        </div>
+
+        <div class="layout">
+
+            <section class="painel" id="painelCadastro">
+
+                <p class="etiqueta">CADASTRO</p>
+
+                <h2 id="tituloFormulario">
+                    Nova forma de pagamento
+                </h2>
+
+                <form id="formPagamento">
+
+                    <input type="hidden" id="idForma">
+
+                    <label for="nomeForma">
+                        Nome da forma de pagamento
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nomeForma"
+                        placeholder="Ex.: Pix"
+                        maxlength="100"
+                        required
+                    >
+
+                    <div class="botoesAcao">
+
+                        <button type="button"
+                            id="cancelar"
+                            class="cancelar"
+                            hidden>
+                            Cancelar edição
+                        </button>
+
+                        <button type="submit" class="salvar">
+                            Salvar forma
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <section class="painel"
+                id="painelConsulta"
+                hidden>
+
+                <div class="lista-heading">
+
+                    <div>
+                        <p class="etiqueta">GERENCIAMENTO</p>
+                        <h2>Formas cadastradas</h2>
+                    </div>
+
+                    <button type="button"
+                        class="btnNovo"
+                        onclick="novaForma()">
+                        + Nova forma
+                    </button>
+
                 </div>
-                <span id="contador">0 formas</span>
-            </div>
 
-            <div id="listaFormas">
-                <p class="vazio">Carregando...</p>
-            </div>
-        </section>
+                <div class="barraPesquisa">
 
-    </div>
+                    <div class="campoPesquisa">
 
-    <p id="mensagem" role="status"></p>
-</main>
+                        <svg width="20" height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            aria-hidden="true">
 
-<footer>
-    AFTER<span>HOURS.</span>
-    <p>YOUR NIGHT STARTS HERE.</p>
-</footer>
+                            <circle cx="11" cy="11" r="7"/>
+                            <path d="m16 16 5 5"/>
+
+                        </svg>
+
+                        <input type="search"
+                            id="pesquisaFormas"
+                            placeholder="Pesquisar forma de pagamento..."
+                            aria-label="Pesquisar formas de pagamento"
+                            oninput="filtrarFormas()">
+
+                    </div>
+
+                    <button type="button"
+                        class="btnLimpar"
+                        onclick="limparPesquisa()">
+                        Limpar
+                    </button>
+
+                </div>
+
+                <p id="contador">0 formas</p>
+
+                <div id="listaFormas">
+                    <p class="vazio">Carregando...</p>
+                </div>
+
+                <div id="semResultados" hidden>
+                    Nenhuma forma de pagamento encontrada.
+                </div>
+
+            </section>
+
+        </div>
+
+        <p id="mensagem" role="status"></p>
+
+    </main>
+
+    <footer>
+
+        <div class="logoRodape">
+            AFTER<span>HOURS.</span>
+        </div>
+
+        <p>
+            © 2026 After Hours. Todos os direitos reservados.
+            <br>
+            Juliana Coga — M32 2026
+        </p>
+
+    </footer>
+
+    <script>
+
+        function trocarAba(aba) {
+
+            const cadastro = aba === 'cadastro';
+
+            document.getElementById('painelCadastro').hidden =
+                !cadastro;
+
+            document.getElementById('painelConsulta').hidden =
+                cadastro;
+
+            document.getElementById('abaCadastro')
+                .classList.toggle('ativa', cadastro);
+
+            document.getElementById('abaConsulta')
+                .classList.toggle('ativa', !cadastro);
+
+            document.getElementById('tituloPagina').textContent =
+                cadastro
+                    ? 'Formas de pagamento.'
+                    : 'Formas cadastradas.';
+
+            document.getElementById('descricaoPagina').textContent =
+                cadastro
+                    ? 'Gerencie as opções disponíveis para os clientes.'
+                    : 'Consulte e edite as formas de pagamento disponíveis.';
+
+            if (!cadastro) {
+                filtrarFormas();
+            }
+
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        function novaForma() {
+
+            cancelarEdicao();
+
+            trocarAba('cadastro');
+
+            document.getElementById('nomeForma').focus();
+        }
+
+        function normalizarTexto(texto) {
+
+            return String(texto ?? '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .trim();
+        }
+
+        function filtrarFormas() {
+
+            const pesquisa = normalizarTexto(
+                document.getElementById('pesquisaFormas').value
+            );
+
+            const registros = Array.from(
+                document.querySelectorAll('#listaFormas .forma-item')
+            );
+
+            let encontrados = 0;
+
+            registros.forEach(registro => {
+
+                const texto = normalizarTexto(
+                    registro.querySelector('.codigo').textContent +
+                    ' ' +
+                    registro.querySelector('h3').textContent
+                );
+
+                const corresponde = pesquisa
+                    .split(/\s+/)
+                    .every(termo => texto.includes(termo));
+
+                registro.hidden = !corresponde;
+
+                if (corresponde) {
+                    encontrados++;
+                }
+
+            });
+
+            document.getElementById('contador').textContent =
+                `${encontrados} de ${registros.length} formas`;
+
+            document.getElementById('semResultados').hidden =
+                encontrados !== 0 || registros.length === 0;
+        }
+
+        function limparPesquisa() {
+
+            document.getElementById('pesquisaFormas').value = '';
+
+            filtrarFormas();
+
+            document.getElementById('pesquisaFormas').focus();
+        }
+
+        document.getElementById('listaFormas')
+            .addEventListener('click', evento => {
+
+                if (evento.target.closest('.btn-editar')) {
+
+                    trocarAba('cadastro');
+
+                    document.getElementById('nomeForma').focus();
+
+                }
+
+            });
+
+        const observadorFormas = new MutationObserver(() => {
+            filtrarFormas();
+        });
+
+        observadorFormas.observe(
+            document.getElementById('listaFormas'),
+            {
+                childList: true,
+                subtree: true
+            }
+        );
+
+    </script>
 
 </body>
+
 </html>

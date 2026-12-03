@@ -1,174 +1,438 @@
 
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Minha Conta | After Hours</title>
+    <title>Meu Perfil | After Hours</title>
 
-    <link rel="stylesheet" href="minhaConta.css">
-    <script src="minhaConta.js" defer></script>
+    <link rel="stylesheet" href="/visaoCliente/minhaConta/minhaConta.css">
+    <script src="/visaoCliente/minhaConta/minhaConta.js" defer></script>
 </head>
 
 <body>
 
     <header class="cabecalho">
-        <a href="../index.html" class="logo">AFTER<span>HOURS</span></a>
 
-        <a href="../index.html" class="botaoVoltar">
-            Voltar
+        <a href="/login/visaocliente" class="botaoVoltar">
+            ← Voltar aos eventos
         </a>
+
+        <a href="/login/visaocliente" class="logo">
+            AFTER<span>HOURS.</span>
+        </a>
+
     </header>
 
     <main class="conteudo">
 
         <div class="tituloPagina">
-            <p class="subtitulo">SEU ESPAÇO</p>
-            <h1>Minha Conta</h1>
-            <p>Gerencie suas informações pessoais e mantenha seus dados atualizados.</p>
+
+            <p class="subtitulo">
+                AFTER HOURS / MINHA CONTA
+            </p>
+
+            <h1>Meu perfil<span>.</span></h1>
+
+            <p>
+                Seu espaço, suas informações, suas experiências.
+                Gerencie sua conta em um só lugar.
+            </p>
+
         </div>
 
-        <section class="cartao">
+        <div class="layoutPerfil">
 
-            <div class="cabecalhoCartao">
-                <div>
-                    <h2>Informações pessoais</h2>
-                    <p>Confira e atualize seus dados cadastrais.</p>
+            <!-- MENU DO PERFIL -->
+
+            <aside class="menuPerfil">
+
+                <div class="iconePerfil">
+
+                    <svg width="38" height="38"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.4">
+
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+
+                    </svg>
+
                 </div>
 
-                <button
-                    type="button"
-                    id="botaoEditar"
-                    class="botaoSecundario">
-                    Editar
-                </button>
+                <h2>Minha conta</h2>
+
+                <p>ÁREA DO CLIENTE</p>
+
+                <nav class="navegacaoPerfil">
+
+                    <a href="#informacoes">
+
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="8" r="4"/>
+                            <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+                        </svg>
+
+                        Dados pessoais
+
+                    </a>
+
+                    <a href="#seguranca">
+
+                        <svg viewBox="0 0 24 24">
+                            <rect x="4" y="10" width="16"
+                                height="11" rx="3"/>
+                            <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                        </svg>
+
+                        Segurança
+
+                    </a>
+
+                    <a href="/visaoCliente/meusIngressos/meusIngressos.html">
+
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z"/>
+                            <path d="M14 6v3m0 3v2m0 3v1"/>
+                        </svg>
+
+                        Meus ingressos
+
+                    </a>
+
+                    <a href="/login/visaoclientecarrinho">
+
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 3h2l3 12h11l2-8H6"/>
+                            <circle cx="9" cy="20" r="1"/>
+                            <circle cx="18" cy="20" r="1"/>
+                        </svg>
+
+                        Meu carrinho
+
+                    </a>
+
+                </nav>
+
+                <div class="frasePerfil">
+                    YOUR NIGHT<br>
+                    STARTS <span>HERE.</span>
+                </div>
+
+            </aside>
+
+            <div class="paineisPerfil">
+
+                <!-- INFORMACOES PESSOAIS -->
+
+                <section class="cartao" id="informacoes">
+
+                    <div class="cabecalhoCartao">
+
+                        <div>
+
+                            <p class="etiqueta">01 / PERFIL</p>
+
+                            <h2>Informações pessoais</h2>
+
+                            <p>
+                                Confira e atualize seus dados cadastrais.
+                            </p>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            id="botaoEditar"
+                            class="botaoSecundario">
+
+                            Editar perfil
+
+                        </button>
+
+                    </div>
+
+                    <form id="formMinhaConta">
+
+                        <div class="gradeCampos">
+
+                            <div class="campo">
+
+                                <label for="nome">
+                                    Nome completo
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="nome"
+                                    required
+                                    disabled>
+
+                            </div>
+
+                            <div class="campo">
+
+                                <label for="cpf">CPF</label>
+
+                                <input
+                                    type="text"
+                                    id="cpf"
+                                    disabled>
+
+                                <small class="ajudaCampo">
+                                    O CPF não pode ser alterado.
+                                </small>
+
+                            </div>
+
+                            <div class="campo">
+
+                                <label for="email">E-mail</label>
+
+                                <input
+                                    type="email"
+                                    id="email"
+                                    required
+                                    disabled>
+
+                            </div>
+
+                            <div class="campo">
+
+                                <label for="telefone">
+                                    Telefone
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    id="telefone"
+                                    disabled>
+
+                            </div>
+
+                            <div class="campo">
+
+                                <label for="dataNascimento">
+                                    Data de nascimento
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="dataNascimento"
+                                    disabled>
+
+                            </div>
+
+                            <div class="campo">
+
+                                <label for="genero">
+                                    Gênero
+                                </label>
+
+                                <select id="genero" disabled>
+
+                                    <option value="">
+                                        Selecione
+                                    </option>
+
+                                    <option value="Feminino">
+                                        Feminino
+                                    </option>
+
+                                    <option value="Masculino">
+                                        Masculino
+                                    </option>
+
+                                    <option value="Outro">
+                                        Outro
+                                    </option>
+
+                                    <option value="Prefiro não informar">
+                                        Prefiro não informar
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <div
+                            class="acoesFormulario"
+                            id="acoesFormulario"
+                            hidden>
+
+                            <button
+                                type="button"
+                                id="botaoCancelar"
+                                class="botaoSecundario">
+
+                                Cancelar
+
+                            </button>
+
+                            <button
+                                type="submit"
+                                class="botaoPrincipal">
+
+                                Salvar alterações
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <p
+                        id="mensagemPerfil"
+                        class="mensagem"
+                        role="status">
+                    </p>
+
+                </section>
+
+                <!-- SEGURANCA DA CONTA -->
+
+                <section class="cartao" id="seguranca">
+
+                    <div class="cabecalhoCartao">
+
+                        <div>
+
+                            <p class="etiqueta">02 / SEGURANÇA</p>
+
+                            <h2>Segurança da conta</h2>
+
+                            <p>
+                                Altere sua senha para manter sua
+                                conta protegida.
+                            </p>
+
+                        </div>
+
+                        <div class="iconeSeguranca">
+
+                            <svg width="25" height="25"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5">
+
+                                <rect x="4" y="10" width="16"
+                                    height="11" rx="3"/>
+
+                                <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                                <path d="M12 14v3"/>
+
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+                    <form id="formSenha">
+
+                        <div class="gradeCampos">
+
+                            <div class="campo campoCompleto">
+
+                                <label for="senhaAtual">
+                                    Senha atual
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="senhaAtual"
+                                    placeholder="Digite sua senha atual"
+                                    autocomplete="current-password"
+                                    required>
+
+                            </div>
+
+                            <div class="campo">
+
+                                <label for="novaSenha">
+                                    Nova senha
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="novaSenha"
+                                    placeholder="Digite a nova senha"
+                                    minlength="8"
+                                    autocomplete="new-password"
+                                    required>
+
+                                <small class="ajudaCampo">
+                                    Mínimo de 8 caracteres.
+                                </small>
+
+                            </div>
+
+                            <div class="campo">
+
+                                <label for="confirmarSenha">
+                                    Confirmar nova senha
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="confirmarSenha"
+                                    placeholder="Repita a nova senha"
+                                    minlength="8"
+                                    autocomplete="new-password"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+                        <div class="acoesFormulario">
+
+                            <button
+                                type="submit"
+                                class="botaoPrincipal">
+
+                                Alterar senha
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <p
+                        id="mensagemSenha"
+                        class="mensagem"
+                        role="status">
+                    </p>
+
+                </section>
+
             </div>
 
-            <form id="formMinhaConta">
-
-                <div class="gradeCampos">
-
-                    <div class="campo">
-                        <label for="nome">Nome completo</label>
-                        <input type="text" id="nome" required disabled>
-                    </div>
-
-                    <div class="campo">
-                        <label for="cpf">CPF</label>
-                        <input type="text" id="cpf" disabled>
-                    </div>
-
-                    <div class="campo">
-                        <label for="email">E-mail</label>
-                        <input type="email" id="email" required disabled>
-                    </div>
-
-                    <div class="campo">
-                        <label for="telefone">Telefone</label>
-                        <input type="tel" id="telefone" disabled>
-                    </div>
-
-                    <div class="campo">
-                        <label for="dataNascimento">Data de nascimento</label>
-                        <input type="date" id="dataNascimento" disabled>
-                    </div>
-
-                    <div class="campo">
-                        <label for="genero">Gênero</label>
-                        <select id="genero" disabled>
-                            <option value="">Selecione</option>
-                            <option value="Feminino">Feminino</option>
-                            <option value="Masculino">Masculino</option>
-                            <option value="Outro">Outro</option>
-                            <option value="Prefiro não informar">
-                                Prefiro não informar
-                            </option>
-                        </select>
-                    </div>
-
-                </div>
-
-                <div class="acoesFormulario" id="acoesFormulario" hidden>
-                    <button
-                        type="button"
-                        id="botaoCancelar"
-                        class="botaoSecundario">
-                        Cancelar
-                    </button>
-
-                    <button type="submit" class="botaoPrincipal">
-                        Salvar alterações
-                    </button>
-                </div>
-
-            </form>
-
-            <p id="mensagemPerfil" class="mensagem" role="status"></p>
-
-        </section>
-
-        <section class="cartao">
-
-            <div class="cabecalhoCartao">
-                <div>
-                    <h2>Segurança da conta</h2>
-                    <p>Altere sua senha para manter sua conta protegida.</p>
-                </div>
-            </div>
-
-            <form id="formSenha">
-
-                <div class="gradeCampos">
-
-                    <div class="campo">
-                        <label for="senhaAtual">Senha atual</label>
-                        <input
-                            type="password"
-                            id="senhaAtual"
-                            autocomplete="current-password"
-                            required
-                        >
-                    </div>
-
-                    <div class="campo">
-                        <label for="novaSenha">Nova senha</label>
-                        <input
-                            type="password"
-                            id="novaSenha"
-                            minlength="8"
-                            autocomplete="new-password"
-                            required
-                        >
-                    </div>
-
-                    <div class="campo">
-                        <label for="confirmarSenha">Confirmar nova senha</label>
-                        <input
-                            type="password"
-                            id="confirmarSenha"
-                            minlength="8"
-                            autocomplete="new-password"
-                            required
-                        >
-                    </div>
-
-                </div>
-
-                <div class="acoesFormulario">
-                    <button type="submit" class="botaoPrincipal">
-                        Alterar senha
-                    </button>
-                </div>
-
-            </form>
-
-            <p id="mensagemSenha" class="mensagem" role="status"></p>
-
-        </section>
+        </div>
 
     </main>
 
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="logoRodape">
+            AFTER<span>HOURS.</span>
+        </div>
+
+        <p>YOUR NIGHT STARTS HERE.</p>
+
+        <small>© 2026 After Hours.</small>
+
+    </footer>
+
 </body>
+
 </html>

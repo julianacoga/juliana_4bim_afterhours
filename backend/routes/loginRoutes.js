@@ -142,4 +142,14 @@ router.post(
     loginController.redefinirSenha
 );
 
+// ABRIR MEU PERFIL
+router.get('/meuPerfil', verificarLogin, (req, res) => {
+    res.sendFile(
+        path.join(
+            __dirname,
+            '../../frontend/visaoCliente/minhaConta/minhaConta.html'
+        )
+    );
+});
+
 module.exports = router;

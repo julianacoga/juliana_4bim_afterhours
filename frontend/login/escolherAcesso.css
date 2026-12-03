@@ -1,0 +1,416 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* IDENTIDADE VISUAL */
+
+:root {
+    color-scheme: dark;
+
+    --background: #101010;
+    --surface: #191919;
+    --white: #f5f5f5;
+    --purple: #b49af8;
+    --muted: #ababab;
+    --line: #303030;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    position: relative;
+    isolation: isolate;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px 20px;
+
+    color: var(--white);
+
+    font-family: 'DM Sans', Arial, sans-serif;
+
+    background:
+        radial-gradient(
+            ellipse at 90% 10%,
+            #30223f,
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 0% 100%,
+            #21182d,
+            transparent 45%
+        ),
+        #101010;
+}
+
+::selection {
+    background: var(--purple);
+    color: #101010;
+}
+
+/* ELEMENTOS DECORATIVOS */
+
+body::before,
+body::after {
+    content: '';
+
+    position: fixed;
+    z-index: -1;
+
+    width: 550px;
+    height: 550px;
+
+    border: 1px solid #b49af825;
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    box-shadow:
+        0 0 0 30px #b49af806,
+        0 0 0 60px #b49af806,
+        0 0 0 90px #b49af804;
+}
+
+body::before {
+    top: -230px;
+    right: -140px;
+}
+
+body::after {
+    bottom: -350px;
+    left: -150px;
+}
+
+/* CONTAINER */
+
+.container {
+    width: 100%;
+    max-width: 850px;
+
+    text-align: center;
+
+    animation: aparecer 0.6s ease both;
+}
+
+/* LOGO */
+
+.logo {
+    margin-bottom: 60px;
+
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -2px;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+/* TITULOS */
+
+.etiqueta {
+    display: block;
+
+    margin-bottom: 16px;
+
+    color: var(--purple);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+h1 {
+    margin-bottom: 16px;
+
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 700;
+    letter-spacing: -3px;
+    line-height: 1.1;
+}
+
+h1 span {
+    color: var(--purple);
+}
+
+.descricao {
+    color: var(--muted);
+
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* GRID DE OPCOES */
+
+.opcoes {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+
+    margin-top: 45px;
+}
+
+/* CARDS */
+
+.opcao {
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 260px;
+
+    padding: 32px;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff09,
+        #ffffff03
+    );
+
+    border: 1px solid #ffffff20;
+    border-radius: 25px;
+
+    color: var(--white);
+    text-decoration: none;
+    text-align: left;
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 15px 40px #0002,
+        inset 0 1px 0 #ffffff09;
+
+    transition:
+        transform 0.3s,
+        background 0.3s,
+        border-color 0.3s,
+        box-shadow 0.3s;
+}
+
+/* REFLEXO GLASS */
+
+.opcao::before {
+    content: '';
+
+    position: absolute;
+    inset: 0;
+
+    background: radial-gradient(
+        ellipse at 100% 0%,
+        #b49af822,
+        transparent 65%
+    );
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition: opacity 0.3s;
+}
+
+.opcao:hover {
+    transform: translateY(-7px);
+
+    border-color: #b49af880;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff10,
+        #ffffff05
+    );
+
+    box-shadow:
+        0 20px 60px #0004,
+        0 0 35px #b49af810,
+        inset 0 1px 0 #ffffff20;
+}
+
+.opcao:hover::before {
+    opacity: 1;
+}
+
+.opcao:active {
+    transform: scale(0.98);
+}
+
+/* TOPO DOS CARDS */
+
+.opcao-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 28px;
+}
+
+/* ICONES */
+
+.icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 58px;
+    height: 58px;
+
+    background: #b49af815;
+    border: 1px solid #b49af830;
+    border-radius: 17px;
+
+    color: var(--purple);
+
+    transition: 0.3s;
+}
+
+.opcao:hover .icone {
+    background: #b49af825;
+    border-color: #b49af860;
+
+    box-shadow: 0 0 25px #b49af815;
+}
+
+.seta {
+    color: var(--muted);
+
+    font-size: 25px;
+    line-height: 1;
+
+    transition: 0.3s;
+}
+
+.opcao:hover .seta {
+    color: var(--purple);
+    transform: translate(3px, -3px);
+}
+
+/* INFORMACOES */
+
+.opcao h2 {
+    margin-bottom: 12px;
+
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 27px;
+    font-weight: 600;
+    letter-spacing: -1px;
+}
+
+.opcao p {
+    margin-bottom: 26px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* RODAPE DOS CARDS */
+
+.opcao-rodape {
+    margin-top: auto;
+    padding-top: 20px;
+
+    border-top: 1px solid #ffffff15;
+
+    color: var(--purple);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+/* RODAPE DA PAGINA */
+
+footer {
+    margin-top: 55px;
+
+    color: #858585;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* ACESSIBILIDADE */
+
+a:focus-visible {
+    outline: 2px solid var(--purple);
+    outline-offset: 5px;
+}
+
+/* ANIMACAO */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 650px) {
+
+    body {
+        padding: 35px 20px;
+    }
+
+    .logo {
+        margin-bottom: 40px;
+        font-size: 28px;
+    }
+
+    h1 {
+        font-size: 38px;
+        letter-spacing: -2px;
+    }
+
+    .opcoes {
+        grid-template-columns: 1fr;
+        gap: 18px;
+
+        margin-top: 32px;
+    }
+
+    .opcao {
+        min-height: 230px;
+        padding: 25px;
+    }
+
+    .opcao h2 {
+        font-size: 24px;
+    }
+
+    footer {
+        margin-top: 35px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

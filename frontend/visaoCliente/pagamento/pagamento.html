@@ -5,95 +5,214 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Pagamento | After Hours</title>
+
     <link rel="stylesheet" href="/visaoCliente/pagamento/pagamento.css">
     <script src="/visaoCliente/pagamento/pagamento.js" defer></script>
 </head>
 
 <body>
-    <header>
-        <div class="topo">
-            <h1>AFTER HOURS.</h1>
-            <p>YOUR NIGHT STARTS HERE.</p>
-        </div>
+
+    <header class="topbar">
+
+        <a href="/login/visaocliente" class="voltar">
+            ← Voltar aos eventos
+        </a>
+
+        <a href="/login/visaocliente" class="logo">
+            AFTER<span>HOURS.</span>
+        </a>
+
     </header>
 
     <main class="container">
 
-        <section class="resumo-pedido">
-            <p>AFTER HOURS / CHECKOUT</p>
-            <h2>Pagamento do pedido</h2>
+        <div class="etapasCompra">
 
-            <p id="numero-pedido">Carregando pedido...</p>
-
-            <div class="valor-total">
-                <p>Valor total:</p>
-                <p id="valor-total" class="valor">R$ 0,00</p>
+            <div class="etapa concluida">
+                <span>✓</span>
+                Carrinho
             </div>
 
-            <div class="valor-restante">
-                <p>Valor restante:</p>
-                <p id="valor-restante" class="valor">R$ 0,00</p>
+            <div class="linhaEtapa concluida"></div>
+
+            <div class="etapa concluida">
+                <span>✓</span>
+                Confirmação
             </div>
 
-            <p id="status-pedido"></p>
-        </section>
+            <div class="linhaEtapa concluida"></div>
 
-        <section class="formas-pagamento">
-            <h2>Escolha como deseja pagar</h2>
+            <div class="etapa ativa">
+                <span>03</span>
+                Pagamento
+            </div>
 
-            <p>
-                Selecione uma ou mais formas de pagamento.
-                Esta é uma simulação acadêmica e nenhuma
-                cobrança real será realizada.
+        </div>
+
+        <div class="tituloPagina">
+
+            <p class="etiqueta">
+                AFTER HOURS / CHECKOUT
             </p>
 
-            <div class="selecao-pagamento">
-                <label for="forma-pagamento">
-                    Forma de pagamento
-                </label>
+            <h1>Finalize seu pagamento<span>.</span></h1>
 
-                <select id="forma-pagamento" disabled>
-                    <option value="">
-                        Carregando formas de pagamento...
-                    </option>
-                </select>
+            <p>
+                Falta pouco para garantir sua próxima experiência.
+            </p>
 
-                <button
-                    type="button"
-                    id="btn-adicionar"
-                    class="btn-adicionar"
-                    disabled>
-                    Adicionar
-                </button>
-            </div>
+        </div>
 
-            <form id="form-pagamento">
-                <div
-                    id="formas-adicionadas"
-                    class="formas-adicionadas">
+        <div class="layoutCompra">
+
+            <section class="formas-pagamento">
+
+                <p class="etiqueta">PAGAMENTO</p>
+
+                <h2>Como deseja pagar?</h2>
+
+                <p class="descricao">
+                    Selecione uma ou mais formas de pagamento
+                    e distribua o valor total do pedido.
+                </p>
+
+                <div class="selecao-pagamento">
+
+                    <label for="forma-pagamento">
+                        Forma de pagamento
+                    </label>
+
+                    <select id="forma-pagamento" disabled>
+                        <option value="">
+                            Carregando formas de pagamento...
+                        </option>
+                    </select>
+
+                    <button
+                        type="button"
+                        id="btn-adicionar"
+                        class="btn-adicionar"
+                        disabled>
+
+                        + Adicionar
+
+                    </button>
+
                 </div>
 
-                <button
-                    type="submit"
-                    id="btn-finalizar"
-                    disabled>
-                    CONFIRMAR SIMULAÇÃO ↗
-                </button>
-            </form>
+                <form id="form-pagamento">
 
-            <p id="mensagem-pagamento" role="status"></p>
+                    <div
+                        id="formas-adicionadas"
+                        class="formas-adicionadas">
+                    </div>
 
-            <a href="/login/visaocliente">
-                ← Voltar aos eventos
-            </a>
-        </section>
+                    <button
+                        type="submit"
+                        id="btn-finalizar"
+                        disabled>
+
+                        CONFIRMAR SIMULAÇÃO ↗
+
+                    </button>
+
+                </form>
+
+                <p id="mensagem-pagamento" role="status"></p>
+
+                <div class="avisoSimulacao">
+
+                    <svg width="23" height="23"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        aria-hidden="true">
+
+                        <rect x="4" y="10" width="16"
+                            height="11" rx="3"/>
+
+                        <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                        <path d="M12 14v3"/>
+
+                    </svg>
+
+                    <div>
+
+                        <strong>Ambiente de demonstração</strong>
+
+                        <p>
+                            Esta é uma simulação acadêmica.
+                            Nenhuma cobrança real será realizada.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <aside class="resumo-pedido">
+
+                <p class="etiqueta">RESUMO DA COMPRA</p>
+
+                <h2>Seu pedido<span>.</span></h2>
+
+                <p id="numero-pedido">
+                    Carregando pedido...
+                </p>
+
+                <div class="valor-total">
+
+                    <p>Valor total</p>
+
+                    <p id="valor-total" class="valor">
+                        R$ 0,00
+                    </p>
+
+                </div>
+
+                <div class="valor-restante">
+
+                    <p>Valor restante</p>
+
+                    <p id="valor-restante" class="valor">
+                        R$ 0,00
+                    </p>
+
+                </div>
+
+                <p id="status-pedido"></p>
+
+                <div class="avisoResumo">
+
+                    <p>
+                        Distribua o valor total entre as formas
+                        de pagamento escolhidas para continuar.
+                    </p>
+
+                </div>
+
+            </aside>
+
+        </div>
 
     </main>
 
     <footer>
-        <p>AFTER HOURS. — YOUR NIGHT STARTS HERE.</p>
+
+        <div class="logoRodape">
+            AFTER<span>HOURS.</span>
+        </div>
+
+        <p>YOUR NIGHT STARTS HERE.</p>
+
+        <small>© 2026 After Hours.</small>
+
     </footer>
+
 </body>
 
 </html>
